@@ -4,7 +4,7 @@
 
 ## App Ontwerp
 
-<img src="./img/Wireflow.png" width="400px" alt="Wireflow van het design van mijn schermen">
+<img src="./img/Wireflow.png" width="500px" alt="Wireflow van het design van mijn schermen">
 
 ## Breakdown
 
