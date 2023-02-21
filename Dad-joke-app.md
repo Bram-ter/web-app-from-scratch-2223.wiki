@@ -11,15 +11,23 @@ In de tweede week ben ik gestart met het werken aan de eindopdracht. Hierbij was
 Voordat op het idee was gekomen om dad jokes te gebruiken had ik nog gewoon inspirerende quotes. Deze quotes kwamen van de api van CMD af. Deze api bleek echter soms lege regels te bevatten waardoor ik soms een lege regel ophaalde wat dan een quote moest zijn. Dit is natuurlijk niet ideaal, daarom ben ik op zoek gegaan naar een nieuwe api. Dit is een api van een website genaamd api-ninjas. Hier heb ik een quote api uitgekozen https://api-ninjas.com/api/quotes.
 
 En opgehaald met het volgende stukje
-< code stukje >
+
+< oud api code stukje >
 
 En ook heb ik ervoor gezorgt dat van de array die ophaald, er een random quote uit word gepakt en ingeladen.
-< weer een code stukje>
+
+< random functie code stukje>
 
 Toen dit allemaal stond en werkte heb ik mijn best gedaan om mijn code om te bouwen tot het gebruik van async functions in javascript. 
 
-< weer een code stukje >
+< async functie code stukje >
 
 ## Week 3
+
+Aan het begin van een nieuwe week realiseerde ik me dat ik toch niet heel tevreden met de api die ik had gekozen. De quotes die hij terug gaf waren soms een beetje te lang waardoor het niet meer als een quote voelde maar meer als een stukje tekst, en ik kon ook maar 10 quotes per keer ophalen met de api waardoor de random functie niet heel goed werkte en vaak dezelfde quotes terug gaf.
+
+Daarom heb ik een andere api gekozen van api-ninja namelijk de dad joke api. Deze was zelf ook iets grappiger en had kortere grappen. Het probleem bleef hierbij wel staan dat ik maar 10 per keer op kon halen maar daar heb ik uiteindelijk wel wat op kunnen vinden.
+
+
 
 ## Week 4
