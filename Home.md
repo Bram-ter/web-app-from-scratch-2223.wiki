@@ -2,7 +2,7 @@
 
 Voor het vak web app from scratch heb ik voor de eindopdracht een case moeten kiezen die gepaard gaat met een user story. De bedoeling van deze case is om met de hulp van een api een single page application te bouwen waarbij html, css en javascript gebruikt word.
 
-#### User story
+### User story
 
 De user story die ik heb gekozen gaat als volgt:
 
