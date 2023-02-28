@@ -14,15 +14,16 @@ Dus hier het stukje hoe ik het eerst ophaalde:
 ```
 fetchData()
 
-   function fetchData() {
+function fetchData() {
 	
-      const url = 'https://quote.api.fdnd.nl/v1/quote/'
-      const data = fetch(url)
-	.then(response => response.json())
-	.then(data => {
-	button.addEventListener ('click', () => {
-		getQuote(data)
-	})
+const url = 'https://quote.api.fdnd.nl/v1/quote/'
+const data = fetch(url)
+  .then(response => response.json())
+  .then(data => {
+  button.addEventListener ('click', () => {
+   getQuote(data)
+  })
+
 })
 
 }
@@ -35,17 +36,17 @@ En daarna omgebouwd naar het volgende, ook meteen als een module:
 
 async function getData() {
 	
-   // API shizzle
-   const options = {
-     method: 'GET'
-     headers: { 'X-Api-Key': '52PGo1SLf0DTCOeeIwkOLA==vn2PBEcplAZg1IJJ'},
-   }
-   const url = 'https://api.api-ninjas.com/v1/dadjokes?limit=10'
+// API shizzle
+const options = {
+  method: 'GET'
+  headers: { 'X-Api-Key': '52PGo1SLf0DTCOeeIwkOLA==vn2PBEcplAZg1IJJ'},
+}
+const url = 'https://api.api-ninjas.com/v1/dadjokes?limit=10'
 	
-   // Get API from url with API key
-   const response = await fetch(url, options)
+// Get API from url with API key
+const response = await fetch(url, options)
 	
-   return await response.json()
+return await response.json()
 
 }
 
