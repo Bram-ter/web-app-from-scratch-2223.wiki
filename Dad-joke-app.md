@@ -14,15 +14,17 @@ Dus hier het stukje hoe ik het eerst ophaalde:
 ```
 fetchData()
 
-function fetchData() {
+	function fetchData() {
 	
-const url = 'https://quote.api.fdnd.nl/v1/quote/'
-const data = fetch(url)
-  .then(response => response.json())
-  .then(data => {
-  button.addEventListener ('click', () => {
-   getQuote(data)
-  })
+	const url = 'https://quote.api.fdnd.nl/v1/quote/'
+	
+	const data = fetch(url)
+	
+	.then(response => response.json())
+	.then(data => {
+	button.addEventListener ('click', () => {
+		getQuote(data)
+	})
 
 })
 
@@ -36,19 +38,19 @@ En daarna omgebouwd naar het volgende, ook meteen als een module:
 
 async function getData() {
 	
-// API shizzle
-const options = {
-  method: 'GET'
-  headers: { 'X-Api-Key': '52PGo1SLf0DTCOeeIwkOLA==vn2PBEcplAZg1IJJ'},
-}
-const url = 'https://api.api-ninjas.com/v1/dadjokes?limit=10'
+	// API shizzle
+	const options = {
+	method: 'GET'
+	headers: { 'X-Api-Key': '52PGo1SLf0DTCOeeIwkOLA==vn2PBEcplAZg1IJJ'},
+	}
+		
+	const url = 'https://api.api-ninjas.com/v1/dadjokes?limit=10'
 	
-// Get API from url with API key
-const response = await fetch(url, options)
+	// Get API from url with API key
+	const response = await fetch(url, options)
 	
-return await response.json()
-
-}
+	return await response.json()
+	}
 
 export default getData;
 ```
@@ -57,13 +59,9 @@ En ook heb ik ervoor gezorgt dat van de array die word opgehaald, er een random 
 
 ```
 function getQuote(data) {
-
-const name = data.data[Math.floor(Math.random()*data.data.length)].text
-
-console.log(name)
-
-quote.innerHTML = name
-
+ const name = data.data[Math.floor(Math.random()*data.data.length)].text
+ console.log(name)
+ quote.innerHTML = name
 }
 ```
 
@@ -92,3 +90,164 @@ return [...quote1, ...quote2]
 ```
 
 Verder heb ik ook gekeken of ik mijn code iets beter kon ombouwen. Er was bijvoorbeeld in mijn oude code een lelijke fix waarvoor ik een lege `let data = ''` gebruikte om op te lossen dat een functie het `data` attribuut niet kon vinden. Door te focussen op het slimmer schrijven van mijn functies en elke functie te richten op een bepaalde taak heb ik wat code kunnen verwijderen waaronder ook het weghalen van dat lege variabel.
+
+Ik heb gewerkt aan het opdelen van mijn al geschreven code in modules. Ik vond het in het begin moeilijk om uit te vogelen hoe ik ze moest exporteren, en hoe dat werkte voor meerdere functies. Ook heb ik routes aangemaakt en heb ik hier het systeem van de views gekozen. Hieronder kan je zien hoe ik het nu heb staan. Doormiddel van een map met stukjes html in de root kan ik bij elke hash nieuwe html inladen in mijn `router-view`.
+
+```
+/* Routing */
+function onRouteChange() {
+ const hash = window.location.hash
+ const routerView = document.getElementById("router-view")
+ const heading = document.querySelector('h1')
+
+ if(window.location.hash == '' ){
+  window.location.hash = '#home'
+ }
+
+ if (!(routerView instanceof HTMLElement)) {
+  throw new ReferenceError("No router view element available for rendering")
+ }
+
+ switch (hash) {
+
+  case "#home":
+  fetch('pages/home.html')
+  .then((response) => response.text())
+  .then(html => routerView.innerHTML = html)
+ break;
+
+ case "#search":
+  fetch('pages/search.html')
+  .then((response) => response.text())
+  .then(html => routerView.innerHTML = html)
+ break;
+
+ default:
+  heading.innerHTML = "Hmm... We can’t find that joke"
+ break;
+
+ }
+ 
+}
+
+window.addEventListener("hashchange", onRouteChange)
+
+export default onRouteChange;
+```
+
+In het weekend heb ik ook geprobeerd vorm te geven aan mijn meerdere states. Hiervoor heb ik bij het laden van een quote een loading state gemaakt. 
+
+```
+/** Different states **/
+export function startLoading() {
+ const heading = document.querySelector('h1')
+
+ heading.innerHTML = "A bad joke is on it's way!"
+ heading.classList.toggle("disabled")
+}
+
+export function disableElement() {
+ const button = document.querySelector('button')
+
+ button.setAttribute("disabled", true)
+ button.innerHTML = 'Loading bad joke'
+}
+
+export function stopLoading() {
+ const button = document.querySelector('button')
+ const heading = document.querySelector('h1')
+  
+ button.removeAttribute("disabled")
+ button.innerHTML = 'Get a bad joke!'
+ heading.classList.toggle("disabled")
+}
+```
+
+Met de volgende code heb ik verschillende van mijn loading state gemaakt. Eerst heb ik de `startLoading()` functie gemaakt om er voor te zorgen dat de `h1` een andere tekst en styling krijgt, een disabled styling. Daarna de `disableElement()` functie om de button disabled te maken, en dus aa te geven dat hij dus niet meer gebruikt kan worden. Als laatste een functie om de andere twee weer te overschrijven aan het einde de `stopLoading()` functie. 
+
+## Week 4
+
+In de laatste week kwam ik er achter dat ik weer mijn code om wilde gaan gooien. Na een pier review met Danian kwam ik erachter dat bij elke druk op mijn *get a random dadjoke* button een api call deed. Dit is niet een hele mooie manier en is het ook logischer om 1 keer een api call te maken waarbij hij de data onthoud en daar een random joke uitpakt. Daarom heb ik meeste van mijn modules opnieuw opgebouwd.
+
+```
+/** Fetch data from the API **/
+async function getData() {
+ try {
+	// API shizzle
+	const options = {
+	 method: 'GET',
+	 headers: { 'X-Api-Key': '52PGo1SLf0DTCOeeIwkOLA==vn2PBEcplAZg1IJJ'},
+	}
+	const url = 'https://api.api-ninjas.com/v1/dadjokes?limit=10'
+	
+	// Fetch API from url with API key
+	const response = await fetch(url, options)
+	
+	// Get response as json
+	const data = await response.json();
+	
+	// Merge both arrays into one
+	const combinedData = data.concat(data);
+	
+	// Stringify otherwise it gives back the objects.
+	const stringifiedData = JSON.stringify(combinedData);
+	
+	// Set the item to the local storage
+	sessionStorage.setItem('dadJokes', stringifiedData);
+	console.log('Data stored in session storage successfully!');
+} 
+
+ catch (error) {
+	console.error(error);
+	heading.innerHTML = "Hmm... We can’t find that joke"
+ }
+}
+
+export default getData;
+```
+
+Dit is dezelfde manier als hoe ik eerst mijn api call deed. Wat ik eerst anders deed was de api call verwerken in een `click` event op de button waardoor hij dus elke keer een array met jokes op zou halen bij een klik op de knop. Wat ik nu anders heb gedaan is dat hij de functie meteen bij het openen van de pagina aanspreekt in de `main.js` en stopt hij de `response.json` in de sessionStorage zodat hij deze later weer kan gebruiken. Ik hoef hiermee dus maar 1 keer een api call te doen.
+
+```
+/** Randomizer array gotten from the api **/
+export function parseSession() {
+ // Get the array from session storage
+ const combinedArray = sessionStorage.getItem('dadJokes')
+
+ // Parse the JSON string back into an JavaScript object
+ const parseArray = JSON.parse(combinedArray);
+
+ return parseArray
+}
+
+export function makeRandom() {
+ const gottenArray = parseSession()
+
+ // Get the array and randomize it into a number
+ const randomizer = Math.floor(Math.random() * gottenArray.length);
+
+ // Get that number and get the string value
+ const randomizeArray = gottenArray[randomizer.toString()];
+
+ // Take the random number and get the key value from it
+ const dadJoke = randomizeArray.joke
+
+ console.log(dadJoke)
+
+ return dadJoke
+}
+
+export async function TitleToJoke() {
+ const heading = document.querySelector('h1')
+
+ // Change HTML element to the randomized array
+ heading.innerHTML = makeRandom()
+
+ stopLoading()
+}
+```
+
+Om de data uit de `sessionStorage` te gebruiken heb ik de volgende functies geschreven. Als eerste heb ik een een functie gemaakt die de data uit de sessionStorage weer terug zou geven als een array. Hierna heb ik een `makeRandom()` geschreven die hetzelfde doet als zijn naam voor staat, hij maakt zorgt ervoor dat er een random joke uit de array word gekozen. Als laatste heb ik een andere functie die de random joke in de `h1` invoert. 
+
+## Waar ben ik niet aan toe gekomen?
+
