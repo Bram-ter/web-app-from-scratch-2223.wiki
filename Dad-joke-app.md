@@ -251,27 +251,13 @@ export async function TitleToJoke() {
 
 Om de data uit de `sessionStorage` te gebruiken heb ik de volgende functies geschreven. Als eerste heb ik een een functie gemaakt die de data uit de sessionStorage weer terug zou geven als een array. Hierna heb ik een `makeRandom()` geschreven die hetzelfde doet als zijn naam voor staat, hij maakt zorgt ervoor dat er een random joke uit de array word gekozen. Als laatste heb ik een andere functie die de random joke in de `h1` invoert. 
 
-## Waar ben ik niet aan toe gekomen?
+## Waar ben ik niet aan toe gekomen/is niet gelukt?
 
 Omdat ik er plotseling achter was gekomen dat ik mijn random button verkeerd had gebouwd, heb ik toch besloten om mij te focussen op het beter bouwen van deze feature. Hierdoor heb ik een aantal dingen niet kunnen doen.
 
 - Mijn zoekpagina verder uitwerken met een werkende zoekfunctionaliteit.
-- Alle jokes uit de array op de pagina laden en hierin kunnen filteren.
-
-```
-// export function printItems() {
- // const gottenArray = parseSession()
- // const list = document.querySelector('ul') 
- 
- // console.log(gottenArray)
- 
- // gottenArray.map((item) => {
- // const li = document.createElement("li")
- // li.innerText = item.joke
- // list.appendChild(li)
- // })
-// }
-```
+- Zorgen dat de lijst op de search pagina niet mee word genomen naar andere routes.
+- De ul waar de quotes in komen, nesten in een ander element met een mooie titel erbij.
 
 ```
 // export function searchInput() {
@@ -288,4 +274,22 @@ Omdat ik er plotseling achter was gekomen dat ik mijn random button verkeerd had
 // }
 ```
 
-Ik heb deze twee bovenstaande stukjes gekregen door hulp van de AI in te schakelen. Dit om een beetje een idee te krijgen hoe ik het eventueel aan zou kunnen pakken.
+Ik heb het bovenstaande stukjes gekregen door hulp van de AI in te schakelen. Dit om een beetje een idee te krijgen hoe ik het eventueel aan zou kunnen pakken. 
+
+Verder heb ik de map functie van hieronder werkend gekregen maar niet goed genoeg uit kunnen werken zodat hij "bug vrij" is. 
+
+```
+export function printItems() {
+ const gottenArray = parseSession()
+ const ul = document.createElement('ul') 
+
+ const liArray = gottenArray.map(joke => {
+  const li = document.createElement('li')
+  li.innerText = joke.joke;
+  return li
+});
+
+ul.append(...liArray);
+document.body.appendChild(ul);
+}
+```
