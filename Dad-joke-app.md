@@ -197,7 +197,7 @@ async function getData() {
 	// Set the item to the local storage
 	sessionStorage.setItem('dadJokes', stringifiedData);
 	console.log('Data stored in session storage successfully!');
-} 
+ } 
 
  catch (error) {
 	console.error(error);
@@ -253,3 +253,39 @@ Om de data uit de `sessionStorage` te gebruiken heb ik de volgende functies gesc
 
 ## Waar ben ik niet aan toe gekomen?
 
+Omdat ik er plotseling achter was gekomen dat ik mijn random button verkeerd had gebouwd, had ik besloten toch besloten om mij te focussen op het beter bouwen van deze feature. Hierdoor heb ik een aantal dingen niet kunnen doen.
+
+- Mijn zoekpagina verder uitwerken met een werkende zoekfunctionaliteit.
+- Alle jokes uit de array op de pagina laden en hierin kunnen filteren.
+
+```
+// export function printItems() {
+ // const gottenArray = parseSession()
+ // const list = document.querySelector('ul') 
+ 
+ // console.log(gottenArray)
+ 
+ // gottenArray.map((item) => {
+ // const li = document.createElement("li")
+ // li.innerText = item.joke
+ // list.appendChild(li)
+ // })
+// }
+```
+
+```
+// export function searchInput() {
+ // const gottenArray = parseSession()
+ // const searchJoke = document.getElementById("search").value;  
+
+ // const index = gottenArray.findIndex(obj => obj.joke === searchJoke);
+
+ // if (index !== -1) {
+ // console.log(`Found joke at index ${index}`);
+ // } else {
+ // console.log(`Joke not found in array`);
+ // }
+// }
+```
+
+Ik heb deze twee bovenstaande stukjes gekregen door hulp van de AI in te schakelen. Dit om een beetje een idee te krijgen hoe ik het eventueel aan zou kunnen pakken.
