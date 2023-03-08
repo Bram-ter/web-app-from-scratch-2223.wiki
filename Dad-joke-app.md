@@ -91,6 +91,8 @@ return [...quote1, ...quote2]
 
 Verder heb ik ook gekeken of ik mijn code iets beter kon ombouwen. Er was bijvoorbeeld in mijn oude code een lelijke fix waarvoor ik een lege `let data = ''` gebruikte om op te lossen dat een functie het `data` attribuut niet kon vinden. Door te focussen op het slimmer schrijven van mijn functies en elke functie te richten op een bepaalde taak heb ik wat code kunnen verwijderen waaronder ook het weghalen van dat lege variabel.
 
+### Vakantie dingen
+
 Ik heb gewerkt aan het opdelen van mijn al geschreven code in modules. Ik vond het in het begin moeilijk om uit te vogelen hoe ik ze moest exporteren, en hoe dat werkte voor meerdere functies. Ook heb ik routes aangemaakt en heb ik hier het systeem van de views gekozen. Hieronder kan je zien hoe ik het nu heb staan. Doormiddel van een map met stukjes html in de root kan ik bij elke hash nieuwe html inladen in mijn `router-view`.
 
 ```
