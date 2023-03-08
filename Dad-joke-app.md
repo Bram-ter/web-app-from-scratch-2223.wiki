@@ -253,7 +253,7 @@ Om de data uit de `sessionStorage` te gebruiken heb ik de volgende functies gesc
 
 ## Waar ben ik niet aan toe gekomen?
 
-Omdat ik er plotseling achter was gekomen dat ik mijn random button verkeerd had gebouwd, had ik besloten toch besloten om mij te focussen op het beter bouwen van deze feature. Hierdoor heb ik een aantal dingen niet kunnen doen.
+Omdat ik er plotseling achter was gekomen dat ik mijn random button verkeerd had gebouwd, heb ik toch besloten om mij te focussen op het beter bouwen van deze feature. Hierdoor heb ik een aantal dingen niet kunnen doen.
 
 - Mijn zoekpagina verder uitwerken met een werkende zoekfunctionaliteit.
 - Alle jokes uit de array op de pagina laden en hierin kunnen filteren.
