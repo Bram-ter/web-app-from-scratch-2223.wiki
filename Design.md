@@ -12,4 +12,4 @@
 
 ## Activity Diagram
 
-<img src="./img/activity-diagram.jpg" width="600px" alt="breakdown van een scherm van de app">
+<img src="./img/activity-diagram.jpg" width="1000px" alt="breakdown van een scherm van de app">
