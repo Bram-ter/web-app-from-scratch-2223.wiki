@@ -9,3 +9,7 @@
 ## Breakdown
 
 <img src="./img/breakdown.png" width="400px" alt="breakdown van een scherm van de app">
+
+## Activity Diagram
+
+<img src="./img/activity-diagram.jpg" width="400px" alt="breakdown van een scherm van de app">
