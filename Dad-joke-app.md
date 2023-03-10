@@ -11,7 +11,7 @@ In de tweede week ben ik gestart met het werken aan de eindopdracht. Hierbij was
 Hieronder zie je het stukje code dat ik eerst gebruikte om mijn data op te halen uit de api. Na een code review met Melvin raadde hij mij aan om async functies en awaits te gebruiken, hierdoor zou mijn code een stuk overzichtelijker worden.
 
 Dus hier het stukje hoe ik het eerst ophaalde:
-```
+```javascript
 fetchData()
 
 	function fetchData() {
