@@ -11,21 +11,16 @@ In de tweede week ben ik gestart met het werken aan de eindopdracht. Hierbij was
 Hieronder zie je het stukje code dat ik eerst gebruikte om mijn data op te halen uit de api. Na een code review met Melvin raadde hij mij aan om async functies en awaits te gebruiken, hierdoor zou mijn code een stuk overzichtelijker worden.
 
 Dus hier het stukje hoe ik het eerst ophaalde:
-```javascript
-fetchData()
-
-	function fetchData() {
+```js
+function fetchData() {
+ const url = 'https://quote.api.fdnd.nl/v1/quote/'
+ const data = fetch(url)
 	
-	const url = 'https://quote.api.fdnd.nl/v1/quote/'
-	
-	const data = fetch(url)
-	
-	.then(response => response.json())
-	.then(data => {
+ .then(response => response.json())
+ .then(data => {
 	button.addEventListener ('click', () => {
 		getQuote(data)
 	})
-
 })
 
 }
@@ -33,35 +28,34 @@ fetchData()
 
 En daarna omgebouwd naar het volgende, ook meteen als een module:
 
-```
+```js
 /** Fetch data from the API **/
 
 async function getData() {
-	
-	// API shizzle
-	const options = {
-	method: 'GET'
-	headers: { 'X-Api-Key': '52PGo1SLf0DTCOeeIwkOLA==vn2PBEcplAZg1IJJ'},
-	}
+ // API shizzle
+ const options = {
+  method: 'GET'
+  headers: { 'X-Api-Key': '52PGo1SLf0DTCOeeIwkOLA==vn2PBEcplAZg1IJJ'},
+ }
 		
-	const url = 'https://api.api-ninjas.com/v1/dadjokes?limit=10'
+ const url = 'https://api.api-ninjas.com/v1/dadjokes?limit=10'
 	
-	// Get API from url with API key
-	const response = await fetch(url, options)
+ // Get API from url with API key
+ const response = await fetch(url, options)
 	
-	return await response.json()
-	}
+ return await response.json()
+}
 
 export default getData;
 ```
 
 En ook heb ik ervoor gezorgt dat van de array die word opgehaald, er een random quote uit word gepakt en ingeladen. 
 
-```
+```javascript
 function getQuote(data) {
- const name = data.data[Math.floor(Math.random()*data.data.length)].text
- console.log(name)
- quote.innerHTML = name
+  const name = data.data[Math.floor(Math.random()*data.data.length)].text
+  console.log(name)
+  quote.innerHTML = name
 }
 ```
 
@@ -73,19 +67,16 @@ Daarom heb ik een andere api gekozen van api-ninja. De dad joke api, deze was ze
 
 Ik heb namelijk twee keer de api call gemaakt om 10 jokes op te halen, en heb deze daarna gecombineerd en gereturned. Niet de meest mooie uitwerking, maar ik moest wat als ik maar 10 jokes tegelijkertijd op mocht vragen.
 
-```
+```js
 /** Get two arrays with data and combine those **/
 
 async function logData() {
-
-// Get arrays with 10 quotes two times from the api
-const quote1 = await getData()
-const quote2 = await getData()
+ // Get arrays with 10 quotes two times from the api
+ const quote1 = await getData()
+ const quote2 = await getData()
 	
-// Break apart both arrays and return them as a single one
-
-return [...quote1, ...quote2]
-
+ // Break apart both arrays and return them as a single one
+ return [...quote1, ...quote2]
 }
 ```
 
@@ -95,7 +86,7 @@ Verder heb ik ook gekeken of ik mijn code iets beter kon ombouwen. Er was bijvoo
 
 Ik heb gewerkt aan het opdelen van mijn al geschreven code in modules. Ik vond het in het begin moeilijk om uit te vogelen hoe ik ze moest exporteren, en hoe dat werkte voor meerdere functies. Ook heb ik routes aangemaakt en heb ik hier het systeem van de views gekozen. Hieronder kan je zien hoe ik het nu heb staan. Doormiddel van een map met stukjes html in de root kan ik bij elke hash nieuwe html inladen in mijn `router-view`.
 
-```
+```js
 /* Routing */
 function onRouteChange() {
  const hash = window.location.hash
@@ -139,7 +130,7 @@ export default onRouteChange;
 
 In het weekend heb ik ook geprobeerd vorm te geven aan mijn meerdere states. Hiervoor heb ik bij het laden van een quote een loading state gemaakt. 
 
-```
+```js
 /** Different states **/
 export function startLoading() {
  const heading = document.querySelector('h1')
@@ -171,7 +162,7 @@ Met de volgende code heb ik verschillende van mijn loading state gemaakt. Eerst 
 
 In de laatste week kwam ik er achter dat ik weer mijn code om wilde gaan gooien. Na een pier review met Danian kwam ik erachter dat bij elke druk op mijn *get a random dadjoke* button een api call deed. Dit is niet een hele mooie manier en is het ook logischer om 1 keer een api call te maken waarbij hij de data onthoud en daar een random joke uitpakt. Daarom heb ik meeste van mijn modules opnieuw opgebouwd.
 
-```
+```js
 /** Fetch data from the API **/
 async function getData() {
  try {
@@ -210,7 +201,7 @@ export default getData;
 
 Dit is dezelfde manier als hoe ik eerst mijn api call deed. Wat ik eerst anders deed was de api call verwerken in een `click` event op de button waardoor hij dus elke keer een array met jokes op zou halen bij een klik op de knop. Wat ik nu anders heb gedaan is dat hij de functie meteen bij het openen van de pagina aanspreekt in de `main.js` en stopt hij de `response.json` in de sessionStorage zodat hij deze later weer kan gebruiken. Ik hoef hiermee dus maar 1 keer een api call te doen.
 
-```
+```js
 /** Randomizer array gotten from the api **/
 export function parseSession() {
  // Get the array from session storage
@@ -259,7 +250,7 @@ Omdat ik er plotseling achter was gekomen dat ik mijn random button verkeerd had
 - Zorgen dat de lijst op de search pagina niet mee word genomen naar andere routes.
 - De ul waar de quotes in komen, nesten in een ander element met een mooie titel erbij.
 
-```
+```js
 // export function searchInput() {
  // const gottenArray = parseSession()
  // const searchJoke = document.getElementById("search").value;  
@@ -278,7 +269,7 @@ Ik heb het bovenstaande stukjes gekregen door hulp van de AI in te schakelen. Di
 
 Verder heb ik de map functie van hieronder werkend gekregen maar niet goed genoeg uit kunnen werken zodat hij "bug vrij" is. 
 
-```
+```js
 export function printItems() {
  const gottenArray = parseSession()
  const ul = document.createElement('ul') 
